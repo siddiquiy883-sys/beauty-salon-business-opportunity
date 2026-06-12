@@ -110,6 +110,7 @@ p {
 /* Inputs */
 input[type="text"],
 input[type="email"],
+input[type="tel"],
 textarea {
   width: 100%;
   background: rgba(0, 0, 0, 0.5);

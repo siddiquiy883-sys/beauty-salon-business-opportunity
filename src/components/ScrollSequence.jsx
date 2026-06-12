@@ -30,14 +30,20 @@ export default function ScrollSequence() {
 
     // Load images
     let loadedCount = 0;
+    let isInitialized = false;
     for (let i = 1; i <= frameCount; i++) {
       const img = new Image();
       // Using public folder path. Files are named platinum 1mobile view.png etc.
       img.src = `/sequence/platinum ${i}mobile view.png`;
       img.onload = () => {
         loadedCount++;
-        setProgress(Math.floor((loadedCount / frameCount) * 100));
-        if (loadedCount === frameCount) {
+        if (!isInitialized) {
+          setProgress(Math.floor((loadedCount / 10) * 100)); // Show progress for first 10 frames
+        }
+        
+        // Make the website very fast by loading the rest in the background
+        if (loadedCount >= 10 && !isInitialized) {
+          isInitialized = true;
           setLoaded(true);
           resizeCanvas();
           initScrollTrigger();
